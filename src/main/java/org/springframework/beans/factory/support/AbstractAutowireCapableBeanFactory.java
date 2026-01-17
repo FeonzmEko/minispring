@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.PropertyValue;
 import org.springframework.beans.factory.config.BeanDefinition;
+import org.springframework.beans.factory.config.BeanReference;
 
 import java.lang.reflect.Method;
 
@@ -43,6 +44,11 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
             for (PropertyValue propertyValue : beanDefinition.getPropertyValues().getPropertyValues()) {
                 String name = propertyValue.getName(); // eg: userName
                 Object value = propertyValue.getValue(); // eg: Tom
+                if (value instanceof BeanReference) {
+                    // beanA 依赖 beanB，先实例化 beanB
+                    BeanReference beanReference = (BeanReference) value;
+                    value = getBean(beanReference.getBeanName());
+                }
 
                 /*// 通过属性的 set 方法设置属性
                 Class<?> type = beanClass.getDeclaredField(name).getType(); // 拿到类型 String,Integer...

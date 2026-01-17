@@ -5,6 +5,8 @@ import org.springframework.beans.PropertyValue;
 import org.springframework.beans.PropertyValues;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.beans.factory.support.DefaultListableBeanFactory;
+import org.springframework.test.ioc.bean.Person;
+import org.springframework.test.ioc.service.HelloService;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

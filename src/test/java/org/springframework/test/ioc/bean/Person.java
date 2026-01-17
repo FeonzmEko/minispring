@@ -1,10 +1,12 @@
-package org.springframework.beans.factory;
+package org.springframework.test.ioc.bean;
 
 public class Person {
 
     private String name;
 
     private int age;
+
+    private Car car;
 
     public String getName() {
         return name;
@@ -22,11 +24,20 @@ public class Person {
         this.age = age;
     }
 
+    public Car getCar() {
+        return car;
+    }
+
+    public void setCar(Car car) {
+        this.car = car;
+    }
+
     @Override
     public String toString() {
         return "Person{" +
                 "name='" + name + '\'' +
                 ", age=" + age +
+                ", car=" + car +
                 '}';
     }
 }
